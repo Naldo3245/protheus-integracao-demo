@@ -21,7 +21,9 @@ export default function HomePage() {
     setForm((prev) => ({
       ...prev,
       [name]:
-        name === "quantity" || name === "unitPrice" ? Number(value) : value,
+        name === "quantity" || name === "unitPrice"
+          ? Number(value)
+          : value,
     }));
   };
 
@@ -39,8 +41,8 @@ export default function HomePage() {
         items: [
           {
             productCode: form.productCode,
-            quantity: form.quantity || 1,
-            unitPrice: form.unitPrice || 0,
+            quantity: Number(form.quantity || 1),
+            unitPrice: Number(form.unitPrice || 0),
           },
         ],
       };
@@ -52,14 +54,15 @@ export default function HomePage() {
       });
 
       const data = await res.json();
+
       if (!res.ok) {
-        setErrorMsg(data.message || "Erro ao criar pedido");
+        setErrorMsg(data.error || "Erro ao criar pedido");
       } else {
         setResponseJson(data);
       }
-    } catch (err) {
-      console.error(err);
-      setErrorMsg("Erro inesperado ao chamar a API");
+    } catch (error) {
+      console.error("Erro ao chamar API:", error);
+      setErrorMsg("Falha de comunicação com a API.");
     } finally {
       setLoading(false);
     }
@@ -67,15 +70,14 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <h1 className="page-title">
-        Integração de Pedido com Protheus (Simulação)
-      </h1>
+      <h1 className="page-title">Integração de Pedido com Protheus (Simulação)</h1>
       <p className="page-subtitle">
-        Demonstração conceitual de como um pedido externo (e-commerce, força
-        de vendas) pode ser integrado ao Protheus via API REST.
+        Exemplo prático de como um pedido externo (e-commerce, vendas, marketplaces)
+        poderia ser recebido e processado pelo ERP Protheus via API REST.
       </p>
 
       <div className="grid-2">
+        {/* Formulário */}
         <div className="card">
           <div className="card-header">
             <div>
@@ -158,6 +160,7 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* Retorno */}
         <div className="card">
           <div className="card-header">
             <div>
@@ -165,13 +168,13 @@ export default function HomePage() {
               <div className="card-title">JSON retornado</div>
             </div>
           </div>
+
           <div className="card-body">
             {responseJson ? (
               <pre>{JSON.stringify(responseJson, null, 2)}</pre>
             ) : (
               <p className="small-text">
-                Envie um pedido para visualizar a resposta simulada do
-                Protheus.
+                Envie um pedido para visualizar a resposta simulada do Protheus.
               </p>
             )}
           </div>

@@ -1,7 +1,7 @@
 // pages/advpl.jsx
-  import Layout from "../components/Layout";
+import Layout from "../components/Layout";
 
-  const advplCode = `/* ================================================================== */
+const advplCode = `/* ================================================================== */
 /*  Função:   API_CreateOrder                                         */
 /*  Objetivo: Receber pedido externo em JSON e gravar no Protheus     */
 /* ================================================================== */
@@ -64,32 +64,32 @@ User Function API_CreateOrder()
 
 Return`;
 
-  export default function AdvplPage() {
-    return (
-      <Layout>
-        <h1 className="page-title">Exemplo de Código ADVPL</h1>
-        <p className="page-subtitle">
-          Exemplo conceitual de rotina ADVPL equivalente à API REST simulada neste projeto.
-          O objetivo é demonstrar entendimento de fluxo, tabelas e integração.
-        </p>
+export default function AdvplPage() {
+  return (
+    <Layout>
+      <h1 className="page-title">Exemplo de Código ADVPL</h1>
+      <p className="page-subtitle">
+        Rotina ADVPL ilustrando a implementação da API de criação de pedido no Protheus,
+        alinhada ao fluxo utilizado nesta prova de conceito.
+      </p>
 
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <div className="card-tag">Protheus · ADVPL</div>
-              <div className="card-title">API_CreateOrder()</div>
-            </div>
-          </div>
-          <div className="card-body">
-            <pre>{advplCode}</pre>
-
-            <p className="section-text">
-              Este código é conceitual, mas segue o padrão utilizado em projetos reais de
-              integração com Protheus: leitura de JSON, validação de cliente, gravação em
-              SC5/SC6 e retorno de um identificador interno do pedido.
-            </p>
+      <div className="card">
+        <div className="card-header">
+          <div>
+            <div className="card-tag">Protheus · ADVPL</div>
+            <div className="card-title">API_CreateOrder()</div>
           </div>
         </div>
-      </Layout>
-    );
-  }
+        <div className="card-body">
+          <pre>{advplCode}</pre>
+
+          <p className="section-text">
+            O exemplo demonstra um padrão típico de integração com Protheus:
+            leitura do JSON, validação de cliente, gravação em SC5/SC6 e retorno
+            do identificador interno do pedido e do status inicial de integração.
+          </p>
+        </div>
+      </div>
+    </Layout>
+  );
+}

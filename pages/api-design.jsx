@@ -1,7 +1,7 @@
 // pages/api-design.jsx
-  import Layout from "../components/Layout";
+import Layout from "../components/Layout";
 
-  const createOrderRequest = `POST /api/create-order
+const createOrderRequest = `POST /api/create-order
 Content-Type: application/json
 
 {
@@ -17,7 +17,7 @@ Content-Type: application/json
   ]
 }`;
 
-  const createOrderResponse = `HTTP/1.1 201 Created
+const createOrderResponse = `HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
@@ -27,35 +27,38 @@ Content-Type: application/json
   "receivedAt": "2025-12-04T09:12:00Z"
 }`;
 
-  export default function ApiDesignPage() {
-    return (
-      <Layout>
-        <h1 className="page-title">Design das APIs de Integração</h1>
-        <p className="page-subtitle">
-          Exemplo de contratos REST usados para integrar pedidos de canais externos com o ERP
-          Protheus.
-        </p>
+export default function ApiDesignPage() {
+  return (
+    <Layout>
+      <h1 className="page-title">Design das APIs de Integração</h1>
+      <p className="page-subtitle">
+        Visão geral dos contratos REST utilizados para integração entre canais externos
+        de venda e o ERP Protheus.
+      </p>
 
-        <div className="card" style={{ marginBottom: 16 }}>
-          <div className="card-header">
-            <div>
-              <div className="card-tag">Entrada de pedido</div>
-              <div className="card-title">POST /api/create-order</div>
-            </div>
-          </div>
-          <div className="card-body">
-            <h2 className="section-title">Request</h2>
-            <pre>{createOrderRequest}</pre>
-
-            <h2 className="section-title">Response (sucesso)</h2>
-            <pre>{createOrderResponse}</pre>
-
-            <p className="section-text">
-              Na prática, este endpoint seria exposto pelo Protheus (via REST) e consumido por
-              e-commerce, força de vendas, apps móveis ou qualquer outro canal que gere pedidos.
-            </p>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-header">
+          <div>
+            <div className="card-tag">Entrada de pedido</div>
+            <div className="card-title">POST /api/create-order</div>
           </div>
         </div>
-      </Layout>
-    );
-  }
+
+        <div className="card-body">
+          <h2 className="section-title">Request</h2>
+          <pre>{createOrderRequest}</pre>
+
+          <h2 className="section-title">Response (sucesso)</h2>
+          <pre>{createOrderResponse}</pre>
+
+          <p className="section-text">
+            Em um ambiente real, este endpoint seria disponibilizado pelo Protheus ou por
+            um middleware de integração. Ele permite que plataformas como e-commerce,
+            aplicativos de vendas ou parceiros comerciais encaminhem pedidos diretamente
+            para processamento no ERP.
+          </p>
+        </div>
+      </div>
+    </Layout>
+  );
+}
